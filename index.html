@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematyczny Eksplorator Git & Cloudflare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="badge-row">
+                <span class="pill pill-git">System Kontroli Wersji GIT</span>
+                <span id="cf-pill" class="pill pill-cf">Cloudflare Pages CI/CD</span>
+            </div>
+            <h1>📐 Matematyczny Eksplorator Git</h1>
+            <p class="subtitle">Interaktywny projekt edukacyjny • Klasa 4 Technikum Programistyczne</p>
+            <div id="student-banner" class="student-banner">
+                Ładowanie danych ucznia...
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- SEKCJA 1: KARTA ZADANIA MATEMATYCZNEGO UCZNIA -->
+        <section class="card math-card">
+            <div class="card-header">
+                <h2>🎯 Autorskie Zadanie Matematyczne Ucznia</h2>
+                <span id="author-tag" class="author-tag">Autor: ---</span>
+            </div>
+            <h3 id="task-title" class="task-title">Tytuł zadania</h3>
+            <p id="task-desc" class="task-desc">Treść zadania...</p>
+
+            <div class="formula-box">
+                <span class="formula-label">Wzór / Wskazówka matematyczna:</span>
+                <code id="task-formula">---</code>
+            </div>
+
+            <div class="interaction-row">
+                <input type="text" id="user-answer" placeholder="Wpisz wynik liczbowy..." autocomplete="off">
+                <button id="btn-check" class="btn btn-primary" onclick="sprawdzOdpowiedz()">Sprawdź odpowiedź</button>
+                <button class="btn btn-secondary" onclick="pokazPodpowiedz()">💡 Podpowiedź</button>
+                <button class="btn btn-outline" onclick="pokazRozwiazanieNauczyciela()">🔑 Klucz (Nauczyciel)</button>
+            </div>
+            <div id="feedback-box" class="feedback-box" style="display:none;"></div>
+        </section>
+
+        <!-- SEKCJA 2: ZADANIA BAZOWE (DO ODKRYWANIA) -->
+        <section class="card">
+            <h2>🧭 Zagadki Kontrolne Systemu Git (Sprawdź swoją wiedzę)</h2>
+            <div class="quiz-grid">
+                <div class="quiz-item">
+                    <h4>1. Co przechowuje obiekt typu <code>Blob</code> w katalogu <code>.git/objects</code>?</h4>
+                    <p class="quiz-ans">Wyłącznie skompresowaną zawartość pliku (ciąg bajtów) – bez nazwy pliku i bez jego ścieżki!</p>
+                </div>
+                <div class="quiz-item">
+                    <h4>2. Dlaczego na Windowsie ustawiamy <code>core.autocrlf true</code>?</h4>
+                    <p class="quiz-ans">Aby automatycznie konwertować znaki końca linii między Windows (<code>CRLF</code>) a Linux/macOS (<code>LF</code>) i uniknąć fałszywych konfliktów.</p>
+                </div>
+                <div class="quiz-item">
+                    <h4>3. Czym różni się <code>git revert</code> od <code>git reset</code>?</h4>
+                    <p class="quiz-ans"><code>revert</code> tworzy nowy, bezpieczny commit odwracający zmiany (idealny po <code>git push</code>), a <code>reset</code> cofa wskaźnik historii lokalnej.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: PANEL WERYFIKACJI DLA NAUCZYCIELA (HISTORIA DZIAŁAŃ GIT UCZNIA) -->
+        <section class="card teacher-panel">
+            <div class="card-header">
+                <h2>📋 Panel Weryfikacji Nauczyciela – Historia Działań Git Ucznia</h2>
+                <span id="report-timestamp" class="timestamp-tag">Raport: ---</span>
+            </div>
+            <p class="panel-info">
+                Poniższy dziennik jest generowany automatycznie ze stanu repozytorium <code>.git</code> przez skrypt <code>generuj_raport_git.py</code>. Pozwala nauczycielowi ocenić wykonanie wszystkich ćwiczeń bezpośrednio przez stronę wdrożoną na Cloudflare.
+            </p>
+
+            <!-- ODZNAKI WYKONANIA ZADAŃ -->
+            <div id="mission-badges" class="badges-grid"></div>
+
+            <!-- METADANE REPOZYTORIUM -->
+            <div class="meta-grid">
+                <div class="meta-box">
+                    <span class="meta-label">Skonfigurowany Autor Git:</span>
+                    <strong id="git-author-meta">---</strong>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Wykryte Gałęzie (Branches):</span>
+                    <strong id="git-branches-meta">---</strong>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Zdalny Serwer (Remote Origin):</span>
+                    <strong id="git-remote-meta">---</strong>
+                </div>
+                <div class="meta-box">
+                    <span class="meta-label">Suma Kontrolna Weryfikacji:</span>
+                    <strong id="git-hash-meta">---</strong>
+                </div>
+            </div>
+
+            <!-- TABELA COMMITÓW -->
+            <h3>📜 Oś Czasu Commitów (<code>git log</code>)</h3>
+            <div class="table-wrap">
+                <table class="commit-table">
+                    <thead>
+                        <tr>
+                            <th>Hash SHA-1</th>
+                            <th>Autor</th>
+                            <th>Data</th>
+                            <th>Wiadomość Commita (Conventional Commits)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="commits-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- GRAF HISTORII -->
+            <h3>🌳 Graf Gałęzi i Scalania (<code>git log --oneline --graph --all</code>)</h3>
+            <pre id="git-graph-output" class="terminal-pre">Brak wygenerowanego raportu. Uruchom w terminalu: python generuj_raport_git.py</pre>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Projekt dydaktyczny Git &amp; Cloudflare CI/CD • Technikum Programistyczne</p>
+    </footer>
+
+    <!-- Wczytanie danych ucznia oraz automatycznego raportu Git -->
+    <script src="zadania_uczniow.js"></script>
+    <script src="historia_git.js"></script>
+    <script>
+        function inicjalizujStrone() {
+            if (typeof profilUcznia !== 'undefined') {
+                document.getElementById('student-banner').innerHTML =
+                    `👤 <strong>Uczeń:</strong> ${profilUcznia.imieNazwisko} &nbsp;|&nbsp; 🏫 <strong>Klasa:</strong> ${profilUcznia.klasa} &nbsp;|&nbsp; ☁️ <strong>Status Cloudflare:</strong> ${profilUcznia.wdrozenieCloudflare}`;
+                document.getElementById('author-tag').textContent = `Autor: ${profilUcznia.imieNazwisko}`;
+                document.getElementById('task-title').textContent = profilUcznia.tytulZadania;
+                document.getElementById('task-desc').textContent = profilUcznia.trescZadania;
+                document.getElementById('task-formula').textContent = profilUcznia.wzorMatematyczny;
+            }
+
+            if (typeof raportGitUcznia !== 'undefined') {
+                const r = raportGitUcznia;
+                document.getElementById('report-timestamp').textContent = `Wygenerowano: ${r.wygenerowano}`;
+                document.getElementById('git-author-meta').textContent = `${r.autorNazwa} <${r.autorEmail}>`;
+                document.getElementById('git-branches-meta').textContent = (r.galezie || []).join(', ') || 'Brak danych';
+                document.getElementById('git-remote-meta').textContent = r.remoteUrl || 'Lokalne repozytorium (brak origin)';
+                document.getElementById('git-hash-meta').textContent = r.sumaKontrolna || '---';
+                document.getElementById('git-graph-output').textContent = r.grafTekstowy || 'Brak grafu';
+
+                // Renderowanie odznak misji
+                const badgesEl = document.getElementById('mission-badges');
+                const czyCloudflareHost = window.location.hostname.includes('pages.dev') || window.location.hostname.includes('workers.dev');
+                const listaMisji = [
+                    { nazwa: "1. Konfiguracja Git (user.name & email)", ok: r.misje && r.misje.konfiguracja },
+                    { nazwa: "2. Personalizacja Zadania Matematycznego", ok: typeof profilUcznia !== 'undefined' && !profilUcznia.imieNazwisko.includes("WPISZ") },
+                    { nazwa: "3. Praca na Własnej Gałęzi (Branch)", ok: r.misje && r.misje.wlasnaGalaz },
+                    { nazwa: "4. Rozwiązanie Konfliktu (Merge)", ok: r.misje && r.misje.rozwiazanyKonflikt },
+                    { nazwa: "5. Conventional Commits (feat/fix/docs)", ok: r.misje && r.misje.conventionalCommits },
+                    { nazwa: "6. Wdrożenie na Cloudflare (*.pages.dev)", ok: czyCloudflareHost || (typeof profilUcznia !== 'undefined' && profilUcznia.wdrozenieCloudflare.includes("AKTYWNE")) }
+                ];
+
+                badgesEl.innerHTML = listaMisji.map(m => `
+                    <div class="mission-badge ${m.ok ? 'badge-ok' : 'badge-pending'}">
+                        <span class="badge-icon">${m.ok ? '✅' : '⏳'}</span>
+                        <span>${m.nazwa}</span>
+                    </div>
+                `).join('');
+
+                // Renderowanie tabeli commitów
+                const tbody = document.getElementById('commits-tbody');
+                if (r.commity && r.commity.length > 0) {
+                    tbody.innerHTML = r.commity.map(c => `
+                        <tr>
+                            <td><code class="hash-pill">${c.hash}</code></td>
+                            <td>${c.autor}</td>
+                            <td>${c.data}</td>
+                            <td><strong>${c.wiadomosc}</strong></td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="4">Brak zapisanych commitów. Uruchom skrypt: <code>python generuj_raport_git.py</code></td></tr>`;
+                }
+            }
+        }
+
+        function pokazKomunikat(tekst, typ) {
+            const box = document.getElementById('feedback-box');
+            box.style.display = 'block';
+            box.className = 'feedback-box ' + typ;
+            box.innerHTML = tekst;
+        }
+
+        function sprawdzOdpowiedz() {
+            const wpisana = document.getElementById('user-answer').value.trim().replace(',', '.');
+            const poprawna = String(profilUcznia.poprawnaOdpowiedz).trim().replace(',', '.');
+            if (!wpisana) {
+                pokazKomunikat('⚠️ Wpisz najpierw swoją odpowiedź w polu tekstowym!', 'feedback-warn');
+                return;
+            }
+            if (wpisana.toLowerCase() === poprawna.toLowerCase()) {
+                pokazKomunikat('🎉 <strong>Brawo! Odpowiedź prawidłowa!</strong> Zadanie działa bezbłędnie.', 'feedback-ok');
+            } else {
+                pokazKomunikat('❌ <strong>To jeszcze nie ten wynik.</strong> Spróbuj ponownie lub kliknij przycisk Podpowiedź.', 'feedback-err');
+            }
+        }
+
+        function pokazPodpowiedz() {
+            pokazKomunikat(`💡 <strong>Podpowiedź od autora zadania:</strong> ${profilUcznia.podpowiedz}`, 'feedback-info');
+        }
+
+        function pokazRozwiazanieNauczyciela() {
+            pokazKomunikat(
+                `🔑 <strong>Weryfikacja dla Nauczyciela:</strong> Poprawna odpowiedź zdefiniowana przez ucznia to: <code>${profilUcznia.poprawnaOdpowiedz}</code>`,
+                'feedback-info'
+            );
+        }
+
+        window.addEventListener('DOMContentLoaded', inicjalizujStrone);
+    </script>
+</body>
+</html>

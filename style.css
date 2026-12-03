@@ -1,0 +1,365 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --git-orange: #f05032;
+    --cf-orange: #f6821f;
+    --accent-blue: #38bdf8;
+    --ok-green: #22c55e;
+    --warn-amber: #f59e0b;
+    --err-red: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.55;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+    border-bottom: 4px solid var(--git-orange);
+    padding: 36px 0 28px;
+    text-align: center;
+}
+
+.badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.pill-git {
+    background: rgba(240, 80, 50, 0.2);
+    color: #ff7b61;
+    border: 1px solid var(--git-orange);
+}
+
+.pill-cf {
+    background: rgba(246, 130, 31, 0.2);
+    color: #ffb067;
+    border: 1px solid var(--cf-orange);
+}
+
+.hero h1 {
+    margin: 8px 0;
+    font-size: 2.2rem;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin-top: 0;
+}
+
+.student-banner {
+    margin-top: 18px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 26px 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.author-tag, .timestamp-tag {
+    background: #0f172a;
+    color: var(--accent-blue);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #334155;
+}
+
+.task-title {
+    color: #fbbf24;
+    margin: 10px 0 8px;
+    font-size: 1.3rem;
+}
+
+.task-desc {
+    font-size: 1.05rem;
+    color: #e2e8f0;
+}
+
+.formula-box {
+    background: #0f172a;
+    border-left: 4px solid var(--accent-blue);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.formula-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.formula-box code {
+    font-size: 1.05rem;
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.interaction-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.interaction-row input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: opacity 0.15s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: var(--git-orange);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #334155;
+    color: #f8fafc;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #64748b;
+    color: #cbd5e1;
+}
+
+.feedback-box {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.feedback-ok {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid var(--ok-green);
+    color: #86efac;
+}
+
+.feedback-err {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--err-red);
+    color: #fca5a5;
+}
+
+.feedback-warn, .feedback-info {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid var(--accent-blue);
+    color: #bae6fd;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.quiz-item {
+    background: #0f172a;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+.quiz-item h4 {
+    margin: 0 0 8px 0;
+    color: #fbbf24;
+    font-size: 0.95rem;
+}
+
+.quiz-ans {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+
+.teacher-panel {
+    border: 2px solid var(--cf-orange);
+}
+
+.panel-info {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mission-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.badge-ok {
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: #bbf7d0;
+}
+
+.badge-pending {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fde68a;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.meta-box {
+    background: #0f172a;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.meta-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.meta-box strong {
+    font-size: 0.9rem;
+    color: #f8fafc;
+    word-break: break-all;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.commit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.commit-table th, .commit-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.commit-table th {
+    background: #0f172a;
+    color: var(--accent-blue);
+}
+
+.hash-pill {
+    background: #0f172a;
+    color: #fbbf24;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+}
+
+.terminal-pre {
+    background: #090d16;
+    color: #a7f3d0;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    font-family: 'Consolas', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    line-height: 1.4;
+}
+
+.footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid #1e293b;
+}
