@@ -25,7 +25,7 @@
         <!-- SEKCJA 1: KARTA ZADANIA MATEMATYCZNEGO UCZNIA -->
         <section class="card math-card">
             <div class="card-header">
-                <h2>🎯 Autorskie Zadanie Matematyczne Ucznia</h2>
+                <h2> Autorskie Zadanie Matematyczne Ucznia</h2>
                 <span id="author-tag" class="author-tag">Autor: ---</span>
             </div>
             <h3 id="task-title" class="task-title">Tytuł zadania</h3>
@@ -40,14 +40,14 @@
                 <input type="text" id="user-answer" placeholder="Wpisz wynik liczbowy..." autocomplete="off">
                 <button id="btn-check" class="btn btn-primary" onclick="sprawdzOdpowiedz()">Sprawdź odpowiedź</button>
                 <button class="btn btn-secondary" onclick="pokazPodpowiedz()">💡 Podpowiedź</button>
-                <button class="btn btn-outline" onclick="pokazRozwiazanieNauczyciela()">🔑 Klucz (Nauczyciel)</button>
+                <button class="btn btn-outline" onclick="pokazRozwiazanieNauczyciela()"> Klucz (Nauczyciel)</button>
             </div>
             <div id="feedback-box" class="feedback-box" style="display:none;"></div>
         </section>
 
         <!-- SEKCJA 2: ZADANIA BAZOWE (DO ODKRYWANIA) -->
         <section class="card">
-            <h2>🧭 Zagadki Kontrolne Systemu Git (Sprawdź swoją wiedzę)</h2>
+            <h2> Zagadki Kontrolne Systemu Git (Sprawdź swoją wiedzę)</h2>
             <div class="quiz-grid">
                 <div class="quiz-item">
                     <h4>1. Co przechowuje obiekt typu <code>Blob</code> w katalogu <code>.git/objects</code>?</h4>
@@ -67,7 +67,7 @@
         <!-- SEKCJA 3: PANEL WERYFIKACJI DLA NAUCZYCIELA (HISTORIA DZIAŁAŃ GIT UCZNIA) -->
         <section class="card teacher-panel">
             <div class="card-header">
-                <h2>📋 Panel Weryfikacji Nauczyciela – Historia Działań Git Ucznia</h2>
+                <h2> Panel Weryfikacji Nauczyciela – Historia Działań Git Ucznia</h2>
                 <span id="report-timestamp" class="timestamp-tag">Raport: ---</span>
             </div>
             <p class="panel-info">
@@ -98,7 +98,7 @@
             </div>
 
             <!-- TABELA COMMITÓW -->
-            <h3>📜 Oś Czasu Commitów (<code>git log</code>)</h3>
+            <h3> Oś Czasu Commitów (<code>git log</code>)</h3>
             <div class="table-wrap">
                 <table class="commit-table">
                     <thead>
@@ -193,23 +193,23 @@
             const wpisana = document.getElementById('user-answer').value.trim().replace(',', '.');
             const poprawna = String(profilUcznia.poprawnaOdpowiedz).trim().replace(',', '.');
             if (!wpisana) {
-                pokazKomunikat('⚠️ Wpisz najpierw swoją odpowiedź w polu tekstowym!', 'feedback-warn');
+                pokazKomunikat(' Wpisz najpierw swoją odpowiedź w polu tekstowym!', 'feedback-warn');
                 return;
             }
             if (wpisana.toLowerCase() === poprawna.toLowerCase()) {
-                pokazKomunikat('🎉 <strong>Brawo! Odpowiedź prawidłowa!</strong> Zadanie działa bezbłędnie.', 'feedback-ok');
+                pokazKomunikat(' <strong>Brawo! Odpowiedź prawidłowa!</strong> Zadanie działa bezbłędnie.', 'feedback-ok');
             } else {
-                pokazKomunikat('❌ <strong>To jeszcze nie ten wynik.</strong> Spróbuj ponownie lub kliknij przycisk Podpowiedź.', 'feedback-err');
+                pokazKomunikat(' <strong>To jeszcze nie ten wynik.</strong> Spróbuj ponownie lub kliknij przycisk Podpowiedź.', 'feedback-err');
             }
         }
 
         function pokazPodpowiedz() {
-            pokazKomunikat(`💡 <strong>Podpowiedź od autora zadania:</strong> ${profilUcznia.podpowiedz}`, 'feedback-info');
+            pokazKomunikat(` <strong>Podpowiedź od autora zadania:</strong> ${profilUcznia.podpowiedz}`, 'feedback-info');
         }
 
         function pokazRozwiazanieNauczyciela() {
             pokazKomunikat(
-                `🔑 <strong>Weryfikacja dla Nauczyciela:</strong> Poprawna odpowiedź zdefiniowana przez ucznia to: <code>${profilUcznia.poprawnaOdpowiedz}</code>`,
+                ` <strong>Weryfikacja dla Nauczyciela:</strong> Poprawna odpowiedź zdefiniowana przez ucznia to: <code>${profilUcznia.poprawnaOdpowiedz}</code>`,
                 'feedback-info'
             );
         }
